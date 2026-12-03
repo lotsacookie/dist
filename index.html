@@ -945,9 +945,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </script>
 
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64410ee8a0ffdb1',t:'MTc5NjMxNjU4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64410ee8a0ffdb1',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><style>#launch-msg{display:none;position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:2147483647;max-width:min(560px,92vw);padding:.9rem 1.2rem;background:#0b1f4d;color:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:600 .95rem/1.5 system-ui,sans-serif;text-align:center}#launch-msg b{display:block;margin-bottom:.2rem;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}</style>
-<div id="launch-msg"><b>Allow pop-ups</b><span>Enable pop-ups for this site in the address bar so it can open automatically next time, or press Log in as a student / For schools.</span></div>
-<script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64410ee8a0ffdb1',t:'MTc5NjMxNjU4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64410ee8a0ffdb1',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>
 //<![CDATA[
 (function () {
   if (window.name === 'classroomSession') return;
@@ -957,7 +955,6 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   var GUARD = '<script>window.name="classroomSession";window.addEventListener("beforeunload",function(e){if(window.__sgReloading)return;e.preventDefault();e.returnValue=""});<\/script>';
   var ENABLE_BLOB = false; // set to true to make "For schools" open the blob: popup
   var page = null, blobUrl = null, pending = null, auto = true;
-  function msg(show) { document.getElementById('launch-msg').style.display = show ? 'block' : 'none'; }
   async function pinned() {
     try {
       var r = await fetch('https://api.github.com/repos/' + REPO + '/commits/main');
@@ -977,8 +974,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   function popup(url) {
     var w = null;
     try { w = window.open(url, '_blank', 'popup=yes,width=1000,height=700'); } catch (e) { w = null; }
-    if (!w || w.closed || typeof w.closed === 'undefined') { msg(true); return null; }
-    msg(false);
+    if (!w || w.closed || typeof w.closed === 'undefined') return null;
     return w;
   }
   function leave() {
