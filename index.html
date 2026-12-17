@@ -968,7 +968,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   }
   function build(content, url) {
     content = content.replace(/<title[^>]*>[\s\S]*?<\/title>/i, '');
-    var add = GUARD + '<base href="' + url + '"><title>' + TITLE + '</title>';
+    var add = GUARD + '<script>window.__DIST_REPO=' + JSON.stringify(REPO) + ';<\/script><base href="' + url + '"><title>' + TITLE + '</title>';
     return /<head[^>]*>/i.test(content) ? content.replace(/<head[^>]*>/i, function (m) { return m + add; }) : add + content;
   }
   function popup(url) {
