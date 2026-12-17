@@ -1006,7 +1006,17 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     if (pending) { var k = pending; pending = null; run(k); return; }
     if (auto) run('blank');
   }
+  async function syncRepo() {
+    try {
+      var r = await fetch(new URL('repo.json', location.href).href + '?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) {
+        var j = await r.json();
+        if (j && typeof j.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(j.repo)) REPO = j.repo;
+      }
+    } catch (e) {}
+  }
   async function load() {
+    await syncRepo();
     var v = await pinned();
     var mirrors = [
       'https://cdn.jsdelivr.net/gh/' + REPO + '@' + v + '/',
